@@ -1,0 +1,46 @@
+spring:
+  # Database configuration
+  application:
+    name: poulina-auth-service
+  datasource:
+    url: jdbc:mysql://208.87.129.240:3306/poulina_users?createDatabaseIfNotExist=true
+    username: spring_user
+    password: 9G68buEcVn35
+  jpa:
+    show-sql: false
+    hibernate.ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+
+  #Kafka config
+  kafka:
+    consumer:
+      bootstrap-servers: 199.241.137.66:9092
+    producer:
+      bootstrap-servers: 199.241.137.66:9092
+# Server configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
+
+
+# Logging levels
+logging:
+  level:
+    org.springframework.security: ERROR
+    org.springframework.web: ERROR
+    org.hibernate: ERROR
+
+# eureka client settings
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://poulina-eureka:9221/eureka
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance-id:${random.value}}
+    prefer-ip-address: true

@@ -1,0 +1,21 @@
+# Gateway allowed origins
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+
+# eureka client settings
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9221/eureka
+
+# Logging levels
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.http.server.reactive: TRACE

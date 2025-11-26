@@ -1,0 +1,27 @@
+server:
+  port: 9250  # port du microservice Playlist
+
+spring:
+  application:
+    name: playlist-service
+
+  datasource:
+    url: jdbc:h2:mem:playlistdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9221/eureka
+    register-with-eureka: true
+    fetch-registry: true

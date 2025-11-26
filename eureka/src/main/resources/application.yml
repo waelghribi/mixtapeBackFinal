@@ -1,0 +1,18 @@
+server:
+  port: 9221
+
+spring:
+  output:
+    ansi:
+      enabled: always
+  application:
+    name: registry
+  profiles:
+    active: dev
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/

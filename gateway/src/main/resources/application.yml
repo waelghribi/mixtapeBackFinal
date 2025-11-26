@@ -1,0 +1,64 @@
+server:
+  port: 9223
+
+# Spring main config
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: dev
+  output:
+    ansi:
+      enabled: always
+  # Api gateway config
+  cloud:
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        corsConfigurations:
+          '[/**]':
+            allowedHeaders: "*"
+            allowedMethods: "*"
+            allowCredentials: true
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin, RETAIN_FIRST
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+# eureka client settings
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance-id:${random.value}}
+    prefer-ip-address: true
+
+# Microservices apis
+rest-api:
+  services:
+    auth-service: http://poulina-auth-service/api
+    artist-service: http://artist-service/api
+    music-service: http://music-service/api
+    playlist-service: http://playlist-service/api
+
+# Logging level
+logging:
+  level:
+    com.netflix.eureka: WARN
+    com.netflix.discovery: WARN
+    org.springframework.cloud.netflix.eureka: WARN
+
+
+# Actuator healthcheck
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "prometheus,health,info"
+  prometheus:
+    metrics:
+      export:
+        enabled: true

@@ -1,0 +1,28 @@
+- hosts: poulina
+  become: yes
+  become_method: sudo
+  tasks:
+    - name: Stop the existing container if running
+      command: docker stop poulina-auth
+      ignore_errors: yes
+
+    - name: Remove the existing container if it exists
+      command: docker rm poulina-auth
+      ignore_errors: yes
+
+    - name: remove the existing image if exists
+      command: docker rmi mosofty/poulina-auth:latest
+      ignore_errors: yes
+
+    - name: Run container on port 9224
+      docker_container:
+        name: poulina-auth
+        image: mosofty/poulina-auth:latest
+        ports:
+          - "9224:9224"
+        network_mode: poulina_network
+        restart_policy: always
+        state: started
+        env:
+          SPRING_PROFILES_ACTIVE: "stg"
+

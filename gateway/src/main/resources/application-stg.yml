@@ -1,0 +1,15 @@
+# Gateway allowed origins
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://208.87.129.240:9225/"
+
+# eureka client settings
+eureka:
+  client:
+    service-url:
+      defaultZone: http://poulina-eureka:9221/eureka

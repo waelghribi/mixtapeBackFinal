@@ -1,0 +1,37 @@
+spring:
+  # Database configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/melodix_auth_db?createDatabaseIfNotExist=true
+
+    username: root
+
+    password:
+  jpa:
+    show-sql: true
+    hibernate.ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+        format_sql: true
+  # Kafka config
+  kafka:
+    bootstrap-servers: localhost:9092
+
+
+# Logging levels
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: OFF
+    org.hibernate: ERROR
+
+# eureka client settings
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:9221/eureka
+  instance:
+    instance-id: ${spring.application.name}:${spring.application.instance-id:${random.value}}
+    prefer-ip-address: true

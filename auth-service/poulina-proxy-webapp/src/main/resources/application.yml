@@ -1,0 +1,60 @@
+# Server configuration
+server:
+  port: 9224
+
+# Spring main configuration
+spring:
+  output:
+    ansi:
+      enabled: always
+  profiles:
+    active: dev
+  application:
+    name: poulina-auth-service
+    domain: poulina
+  main:
+    allow-bean-definition-overriding: true
+  # Kafka Config
+  kafka:
+    topic:
+      register: register-poulina
+    consumer:
+      group-id: poulina-consumer-group
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "*"
+
+#ec microservices
+rest-api:
+  services:
+    s3-service: http://poulina-s3-service
+
+# Swagger documentation
+springdoc:
+  api-docs:
+    enabled: true
+    path: /rest-api-docs
+  swagger-ui:
+    path: /swagger-ui
+
+# Actuator health endpoint
+management:
+  endpoint:
+    health:
+      group:
+        custom:
+          show-components: always
+          show-details: always
+
+# Jwt keys
+jwt:
+  private:
+    key: classpath:pkcs8.key
+  public:
+    key: classpath:public.key
